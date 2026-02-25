@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python aleatorio y matrices · Guía interactiva</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,15,30,0.15);
+            overflow: hidden;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #1e293b;
+            color: white;
+            border-bottom: 2px solid #0f172a;
+        }
+        .tab-button {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 3px solid transparent;
+            letter-spacing: 0.3px;
+            flex: 1 1 auto;
+            min-width: 160px;
+        }
+        .tab-button:hover {
+            background: #334155;
+            color: white;
+        }
+        .tab-button.active {
+            color: white;
+            border-bottom: 3px solid #38bdf8;
+            background: linear-gradient(0deg, #1e2b3c, transparent);
+        }
+        .tab-content {
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        .tab-pane {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0.5; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos para texto y código */
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #0a1e2f;
+            margin-bottom: 1rem;
+            border-left: 6px solid #3b82f6;
+            padding-left: 1.2rem;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.8rem 0 0.8rem;
+            color: #1e3a5f;
+        }
+        p {
+            line-height: 1.7;
+            color: #2d3c4c;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 1.8rem 0;
+            border: 1px solid #334155;
+            box-shadow: inset 0 0 10px #00000030;
+        }
+        .inline-code {
+            background: #e9edf4;
+            color: #c00e4b;
+            font-family: monospace;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #ccc, transparent);
+            margin: 2rem 0;
+        }
+        .pdf-container {
+            width: 100%;
+            height: 80vh;
+            min-height: 600px;
+            border: 2px solid #dbe1e9;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #eef2f6;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .badge {
+            background: #2563eb;
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 30px;
+            padding: 0.25rem 1rem;
+            display: inline-block;
+            margin-left: 0.7rem;
+            vertical-align: middle;
+        }
+        .matrix-cmd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+        .cmd-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #dbe1e9;
+            box-shadow: 0 4px 6px #00000008;
+        }
+        .cmd-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            color: #0b2b4a;
+            margin-bottom: 0.8rem;
+        }
+        .cmd-card .code-snip {
+            background: #1e2b3c;
+            color: #b9e2f0;
+            padding: 0.5rem 0.9rem;
+            border-radius: 14px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Tabs cabecera -->
+    <div class="tabs">
+        <button class="tab-button active" data-tab="historia">📜 Historia aleatorios</button>
+        <button class="tab-button" data-tab="comandos-matrices">🧮 Comandos matrices</button>
+        <button class="tab-button" data-tab="pdf-random">📄 PDF: Tipos de random</button>
+        <button class="tab-button" data-tab="pdf-matrices">📁 PDF: Operaciones matrices</button>
+    </div>
+
+    <!-- PANEL 1 - Historia números aleatorios Python -->
+    <div class="tab-content">
+        <div id="historia" class="tab-pane active">
+            <h2>🔹 Breve historia: números aleatorios en Python</h2>
+            <p>Desde sus primeras versiones, Python incluyó el módulo <span class="inline-code">random</span> basado en el algoritmo Mersenne Twister (MT19937), un generador pseudoaleatorio de periodo enorme (<em>2¹⁹⁹³⁷‑1</em>) que ofrecía un equilibrio perfecto entre velocidad y calidad estadística. A diferencia de otros lenguajes que delegaban la aleatoriedad al sistema, Python apostó por un generador determinista y reproducible: fijando una semilla con <span class="inline-code">random.seed()</span> se podían replicar secuencias enteras, algo esencial para depuración y experimentación científica. Esto marcó el inicio de una filosofía donde la “aleatoriedad” es controlable y portable entre plataformas.</p>
+            <p>Con la explosión del análisis de datos y el machine learning, el ecosistema científico adoptó NumPy (<em>alrededor de 2006</em>). NumPy introdujo su propio sub-módulo <span class="inline-code">numpy.random</span>, inicialmente con el mismo MT19937 pero optimizado para generar vectores y matrices de forma masiva. Más adelante, en 2019, NumPy actualizó su sistema de generación con <span class="inline-code">BitGenerators</span> (PCG64, Philox, etc.) y una interfaz más flexible. Hoy, tanto el módulo estándar como NumPy ofrecen desde simples uniformes hasta complejas distribuciones: normal, exponencial, Poisson, binomial, y muchas más. La evolución ha permitido desde pequeños scripts hasta simulaciones a gran escala en clústeres.</p>
+            <p>Un hito reciente es la incorporación en Python 3.11 del método <span class="inline-code">random.binomialvariate()</span> y la mejora de la interfaz de semillas. Además, la tendencia actual apunta a generadores “permisivos” con paralelización (<em>numpy.random.Generator</em>) que evitan condiciones de carrera. Ya sea para juegos, criptografía (aunque para ello se usa <span class="inline-code">secrets</span>) o para complejas simulaciones de Montecarlo, los números aleatorios en Python se han consolidado como una herramienta madura, documentada y en constante refinamiento. Su historia refleja el crecimiento del lenguaje: de la simplicidad de <span class="inline-code">random.random()</span> a la potencia de generar arrays enteros con distribuciones personalizadas en una sola línea.</p>
+        </div>
+
+        <!-- PANEL 2 - Todos los comandos para operaciones entre matrices (igual o diferente tamaño) -->
+        <div id="comandos-matrices" class="tab-pane">
+            <h2>🧠 Comandos esenciales: operaciones con matrices (NumPy)</h2>
+            <p class="code-block" style="background: #d9e2ef; color:#022c4e; font-weight:400;">import numpy as np<br>from numpy.linalg import det, inv, matrix_rank</p>
+            
+            <h3>➕ Operaciones con <u>matrices del mismo tamaño</u></h3>
+            <div class="matrix-cmd-grid">
+                <div class="cmd-card"><h4>➕ Suma / ➖ Resta</h4> <span class="code-snip">A + B</span> o <span class="code-snip">np.add(A, B)</span>. Requieren <span class="inline-code">A.shape == B.shape</span>.</div>
+                <div class="cmd-card"><h4>✖️ Producto elemento a elemento</h4> <span class="code-snip">A * B</span> (Hadamard). Mismas dimensiones.</div>
+                <div class="cmd-card"><h4>🔢 División / potencia elem.</h4> <span class="code-snip">A / B</span>, <span class="code-snip">A ** 2</span>, etc. Operan celda a celda.</div>
+            </div>
+
+            <h3>🧷 Operaciones con <u>matrices de distinto tamaño</u> (álgebra lineal)</h3>
+            <div class="matrix-cmd-grid">
+                <div class="cmd-card"><h4>⨯ Producto matricial (dot)</h4> <span class="code-snip">A @ B</span> o <span class="code-snip">np.dot(A, B)</span>. Válido si <span class="inline-code">A.shape[1] == B.shape[0]</span>.</div>
+                <div class="cmd-card"><h4>↔️ Transpuesta</h4> <span class="code-snip">A.T</span> o <span class="code-snip">np.transpose(A)</span>. Cambia forma (m,n) → (n,m).</div>
+                <div class="cmd-card"><h4>🔁 Broadcasting (suma con escalar)</h4> <span class="code-snip">A + 5</span> o <span class="code-snip">A * np.array([1,2,3])</span> con compatibilidad de formas.</div>
+                <div class="cmd-card"><h4>🧮 Multiplicación escalar</h4> <span class="code-snip">3.14 * A</span>. Escala toda la matriz.</div>
+            </div>
+
+            <h3>⚙️ Operaciones avanzadas (cuadradas y no cuadradas)</h3>
+            <div class="matrix-cmd-grid">
+                <div class="cmd-card"><h4>📐 Determinante</h4> <span class="code-snip">det(A)</span> (solo matriz cuadrada).</div>
+                <div class="cmd-card"><h4>🔄 Inversa</h4> <span class="code-snip">inv(A)</span> (cuadrada no singular).</div>
+                <div class="cmd-card"><h4>📈 Rango</h4> <span class="code-snip">matrix_rank(A)</span> – funciona para cualquier dimensión.</div>
+                <div class="cmd-card"><h4>🔗 Traza</h4> <span class="code-snip">np.trace(A)</span> suma diagonal.</div>
+                <div class="cmd-card"><h4>🧬 Producto exterior</h4> <span class="code-snip">np.outer(v1, v2)</span> para vectores.</div>
+                <div class="cmd-card"><h4>📦 Reshape y flatten</h4> <span class="code-snip">A.reshape(3,4)</span> o <span class="code-snip">A.flatten()</span> reordenan sin perder datos.</div>
+            </div>
+
+            <h3>📌 Ejemplos rápidos (código)</h3>
+            <div class="code-block">
+# Suma de matrices 2x3 y 2x3 (mismo tamaño)
+A = np.array([[1,2,3],[4,5,6]])
+B = np.array([[6,5,4],[3,2,1]])
+print(A + B)   # [[7 7 7] [7 7 7]]
+
+# Multiplicación matricial: 2x3 @ 3x2  (distinto tamaño)
+C = np.array([[1,2],[3,4],[5,6]])
+print(A @ C)   # resultado 2x2
+
+# Broadcasting: matriz 2x3 más vector  (3,)
+v = np.array([10,20,30])
+print(A + v)   # [[11 22 33] [14 25 36]]
+
+# Transpuesta de matriz 2x3 → 3x2
+print(A.T)     # [[1 4] [2 5] [3 6]]
+
+# Inversa y determinante (matriz cuadrada)
+M = np.array([[4,7],[2,6]])
+print(det(M))   # 10.0
+print(inv(M))   # [[ 0.6 -0.7] [-0.2  0.4]]
+            </div>
+            <p>✅ Todos los comandos funcionan tanto para matrices cuadradas como rectangulares, salvo determinante e inversa que exigen matrices cuadradas. Para más detalles, consulta el PDF embebido en la pestaña 4.</p>
+        </div>
+
+        <!-- PANEL 3 - PDF embebido Tipos_de_random -->
+        <div id="pdf-random" class="tab-pane">
+            <h2>📘 Tipos de random (PDF original) <span class="badge">documento embebido</span></h2>
+            <div class="pdf-container">
+                <iframe src="Tipos_de_random.pdf" title="PDF: Tipos de random (Python)"></iframe>
+            </div>
+            <p style="text-align:center; margin-top:0.8rem;">⬆️ Si el PDF no se visualiza, descárgalo o verifica que los archivos estén en la misma carpeta.</p>
+        </div>
+
+        <!-- PANEL 4 - PDF embebido Tipos_de_operaciones_de_Matrices -->
+        <div id="pdf-matrices" class="tab-pane">
+            <h2>📙 Operaciones con matrices (PDF completo) <span class="badge">embebido</span></h2>
+            <div class="pdf-container">
+                <iframe src="Tipos_de_operaciones_de_Matrices.pdf" title="PDF: Operaciones con matrices en Python"></iframe>
+            </div>
+            <p style="text-align:center; margin-top:0.8rem;">⬆️ Incluye creación, suma, producto, transpuesta, determinante, inversa, rango y un menú interactivo en Python.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Script para cambiar pestañas -->
+<script>
+    const buttons = document.querySelectorAll('.tab-button');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Desactivar todos
+            buttons.forEach(b => b.classList.remove('active'));
+            panes.forEach(p => p.classList.remove('active'));
+
+            // Activar el botón actual
+            btn.classList.add('active');
+            const tabId = btn.getAttribute('data-tab');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    // (Opcional) si los PDF no existen, mostrar mensaje amigable dentro del iframe no se puede, pero el contenedor ya está.
+    // En un entorno real se verían los PDF si están en el mismo directorio.
+    // Para prueba, simulamos que los archivos existen, pero el usuario debe colocarlos.
+    // Este script adicional detecta error de carga? no podemos modificar el iframe por CORS, pero dejamos así.
+</script>
+
+<!-- Nota: los PDF deben estar en la misma carpeta que este HTML con los nombres exactos:
+    Tipos_de_random.pdf
+    Tipos_de_operaciones_de_Matrices.pdf
+-->
+
+<footer style="margin-top: 1.5rem; color: #475569; font-size: 0.85rem; text-align:center;">
+    ⚡ Pestañas interactivas · Basado en los documentos LaTeX del 25 de febrero de 2026
+</footer>
+</body>
+</html>
